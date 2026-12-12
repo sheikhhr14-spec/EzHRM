@@ -76,7 +76,7 @@ Geofencing, Face Detection and Outlook (Microsoft 365) mail ship in the reposito
 
 ```bash
 git clone https://github.com/sheikhhr14-spec/EzHRM.git
-cd ezhrm-hr
+cd EzHRM
 docker compose up -d
 ```
 
@@ -84,15 +84,16 @@ Then open <http://localhost:8000>. The first boot applies every migration before
 
 On a new database the sign-in page shows an **Initialize Database** button. It asks for `DB_INIT_PASSWORD` (in this development Compose file it is `dev-init-password-change-in-production`), then lets you create the first administrator. Full Docker guide, including production deployment: [docker/README.md](docker/README.md).
 
-### Run it in production with the official image
+### Run it in production
 
-Published for `linux/amd64` and `linux/arm64` as [`ezhrm/ezhrm-hr`](https://hub.docker.com/r/ezhrm/ezhrm-hr):
+Use the production overlay: it runs without a source bind-mount and reads its settings from `.env`.
 
 ```bash
-docker pull ezhrm/ezhrm-hr:2.5.0
+cp .env.dist .env      # then edit it: SECRET_KEY, ALLOWED_HOSTS, DATABASE_URL, CSRF_TRUSTED_ORIGINS
+make prod
 ```
 
-Pin an exact version in production rather than `latest`, so a deploy cannot pick up a new release unattended; see [all tags](https://hub.docker.com/r/ezhrm/ezhrm-hr/tags) for the current one. The [repository overview](https://hub.docker.com/r/ezhrm/ezhrm-hr) documents every environment variable, the volumes to back up, and a working Compose file.
+Put it behind HTTPS (the stack ships an nginx service), back up the database volume, and keep `.env` out of git. Details: [docker/README.md](docker/README.md).
 
 <details>
 <summary><b>Install from source</b></summary>
@@ -102,7 +103,7 @@ Requires **Python 3.12, 3.13 or 3.14**, and pip 21.3 or newer. Python 3.15 is no
 ```bash
 # Clone and set up (defaults to the stable 2.0 branch)
 git clone https://github.com/sheikhhr14-spec/EzHRM.git
-cd ezhrm-hr
+cd EzHRM
 
 # Create a virtual environment
 python3 -m venv venv
@@ -167,7 +168,7 @@ Contributions are welcome. Please read the [Contributing Guide](CONTRIBUTING.md)
 ```bash
 # Fork and clone your fork
 git clone -b dev/v2.0 https://github.com/YOUR_USERNAME/ezhrm-hr.git
-cd ezhrm-hr
+cd EzHRM
 
 # Add the upstream remote
 git remote add upstream https://github.com/sheikhhr14-spec/EzHRM.git
