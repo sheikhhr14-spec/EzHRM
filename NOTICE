@@ -1,0 +1,13 @@
+EzHRM
+=====
+
+EzHRM is a white-labelled distribution built on Horilla HR (https://github.com/horilla/horilla-hr),
+Copyright (C) the Horilla contributors, licensed under the GNU Lesser General Public License
+version 2.1 (see LICENSE).
+
+Modifications in this distribution: product name, branding, user interface strings, logos and
+default configuration. Copyright (C) 2026 Sheikh HR.
+
+Because this software is distributed under the LGPL-2.1, the corresponding source of this
+distribution must remain available to anyone who receives the software, and the LICENSE file
+must be kept with it.

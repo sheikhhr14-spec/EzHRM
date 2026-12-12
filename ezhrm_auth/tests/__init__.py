@@ -1,0 +1,1 @@
+# ezhrm_auth tests

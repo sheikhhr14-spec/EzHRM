@@ -1,0 +1,14 @@
+{% load i18n %}
+{% with date_str=cell_date|date:"Y-m-d" %}
+    <script>
+        $('#genericModal').removeClass('oh-modal--show');
+        (function () {
+        	var cell = document.querySelector(
+        		'[hx-get*="employee={{ employee.pk }}&date={{ date_str }}"]',
+        	);
+        	if (cell) {
+        		cell.innerHTML = "{% filter escapejs %}{% include 'base/roster/roster_cell_chip.html' %}{% endfilter %}";
+        	}
+        })();
+    </script>
+{% endwith %}
